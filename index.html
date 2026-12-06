@@ -1,19 +1,94 @@
 <!doctype html>
 <html lang="sv"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>bird-up</title><style>
 *{box-sizing:border-box}body{margin:0;background:#111713;color:#f0f3e8;font:15px system-ui,sans-serif}header{position:sticky;top:0;z-index:3;background:#111713f5;padding:20px max(20px,4vw) 14px;border-bottom:1px solid #35443a}h1{font-size:clamp(34px,5vw,56px);letter-spacing:-.07em;margin:0;color:#d9ecb5;line-height:1}p{color:#a6b5a9;margin:8px 0 16px}.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}input,button{font:inherit;color:inherit}input[type=search],#stop{background:#202d24;border:1px solid #45594a;border-radius:8px;padding:10px}input[type=range]{accent-color:#c3df96}#status{font-size:13px;color:#c3df96;margin-top:8px;min-height:18px}#pads{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px;padding:20px max(20px,4vw)}.pad{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:end;text-align:left;aspect-ratio:1.24;background:#263a2d;border:1px solid #405645;border-radius:12px;padding:12px;cursor:pointer;touch-action:manipulation;user-select:none;transition:transform .12s,border-color .12s}.pad img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.pad:before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#07100de8,transparent 85%);z-index:-1}.pad.active{border:3px solid #d5f3a5;box-shadow:0 0 18px #a4cf7655;transform:scale(.97)}.name{font-weight:650;overflow-wrap:anywhere;line-height:1.15}.key{position:absolute;top:8px;right:8px;background:#101a15bf;padding:3px 7px;border-radius:5px;font-size:11px}.fallback{position:absolute;top:22%;left:0;right:0;text-align:center;color:#8da58b;font-size:34px;z-index:-2}.pad:focus-visible{outline:2px solid #fff}#count{color:#9eafa2}a{color:#c3df96}footer{padding:10px 4vw 30px;color:#9eafa2;font-size:12px}
-</style></head><body><header><h1>BIRD-UP!</h1><div class="controls"><input id="search" type="search" placeholder="Sök fågel"><label>Volym <input id="volume" type="range" min="0" max="100" value="75"></label><button id="stop">Tysta alla</button><span id="count"></span></div><div id="status" role="status">Laddar ljud…</div></header><main id="pads"></main><footer>Foton hämtas från Wikipedia/Wikimedia. <a id="credits" href="#" hidden>Bildkällor</a><div id="sources" hidden></div></footer><script>
+.fx{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap;margin-top:12px}.fx label{display:flex;align-items:center;gap:8px;white-space:nowrap;color:#c3df96}.fx input{width:clamp(76px,15vw,150px)}.fx output{font-size:12px;min-width:3ch;text-align:right;font-variant-numeric:tabular-nums}@media(max-width:600px){.fx{gap:8px 14px}.fx label{flex:1;min-width:130px}.fx input{flex:1;min-width:55px;width:80px}}
+</style></head><body><header><h1>BIRD-UP!</h1><div class="controls"><input id="search" type="search" placeholder="Sök fågel"><label>Volym <input id="volume" type="range" min="0" max="100" value="75"></label><button id="stop">Tysta alla</button><span id="count"></span></div><div class="fx" aria-label="Ljudeffekter"><label for="echo">Eko <input id="echo" type="range" min="0" max="100" value="0"><output id="echoValue" for="echo">0%</output></label><label for="reverb">Reverb <input id="reverb" type="range" min="0" max="100" value="0"><output id="reverbValue" for="reverb">0%</output></label></div><div id="status" role="status">Laddar ljud…</div></header><main id="pads"></main><footer>Foton hämtas från Wikipedia/Wikimedia. <a id="credits" href="#" hidden>Bildkällor</a><div id="sources" hidden></div></footer><script>
 const $=s=>document.querySelector(s), pads=$('#pads'), search=$('#search'), vol=$('#volume'), status=$('#status');
 let tracks=[], visible=[], error='', active=new Map();const keys='1234567890qwertyuiopasdfghjklzxcvbnm';
-function refresh(){status.textContent=error||([...active.values()].map(v=>v.t.name).join(' · ')||'Redo att spela');}
-function stop(k){const v=active.get(k);if(!v)return;active.delete(k);clearTimeout(v.timer);v.a.pause();v.a.removeAttribute('src');v.a.load();if(![...active.values()].some(x=>x.b===v.b))v.b.classList.remove('active');v.b.setAttribute('aria-pressed','false');refresh()}
-function stopAll(){for(const k of [...active.keys()])stop(k)}
-function toggle(t,b){const k=t.url;if(active.has(k)){stop(k);return}error='';const a=new Audio(t.url);a.preload='auto';a.loop=false;a.volume=Number(vol.value)/100;const v={a,t,b,timer:null};active.set(k,v);b.classList.add('active');b.setAttribute('aria-pressed','true');function fail(e){if(active.get(k)!==v)return;error='Ljudfel: '+t.name+' – '+(e?.message||t.url);stop(k)}function play(){if(active.get(k)!==v)return;a.play().catch(fail)}a.addEventListener('ended',()=>{if(active.get(k)!==v)return;v.timer=setTimeout(()=>{if(active.get(k)!==v)return;a.currentTime=0;play()},1000)});a.addEventListener('error',fail);play();refresh()}
+// Shared Web Audio mixer. Each loop buffer contains one silent second.
+let ctx=null, graph=null;
+const echo=$('#echo'), reverb=$('#reverb');
+function impulse(c){
+  const length=Math.round(c.sampleRate*2.8), buffer=c.createBuffer(2,length,c.sampleRate);
+  for(let ch=0;ch<2;ch++){
+    const data=buffer.getChannelData(ch); let low=0;
+    for(let i=0;i<length;i++){
+      low=.6*low+.4*(Math.random()*2-1);
+      data[i]=low*Math.pow(1-i/length,3.2)*Math.min(1,i/Math.max(1,c.sampleRate*.008));
+    }
+  }
+  return buffer;
+}
+function makeGraph(c){
+  const bus=c.createGain(), dry=c.createGain(), delay=c.createDelay(1), feedback=c.createGain(), filter=c.createBiquadFilter(), echoWet=c.createGain(), room=c.createConvolver(), reverbWet=c.createGain(), limiter=c.createDynamicsCompressor(), master=c.createGain();
+  delay.delayTime.value=.38;
+  filter.type='lowpass';filter.frequency.value=2900;
+  room.buffer=impulse(c);
+  limiter.threshold.value=-12;limiter.knee.value=18;limiter.ratio.value=8;limiter.attack.value=.003;limiter.release.value=.22;
+  dry.gain.value=1;echoWet.gain.value=0;reverbWet.gain.value=0;feedback.gain.value=0;
+  bus.connect(dry);dry.connect(limiter);
+  bus.connect(delay);delay.connect(filter);filter.connect(feedback);feedback.connect(delay);filter.connect(echoWet);echoWet.connect(limiter);
+  bus.connect(room);room.connect(reverbWet);reverbWet.connect(limiter);
+  limiter.connect(master);master.connect(c.destination);
+  return {bus,dry,delay,feedback,filter,echoWet,room,reverbWet,limiter,master};
+}
+function smooth(p,value){p.setTargetAtTime(value,ctx.currentTime,.025)}
+function updateMix(){
+  $('#echoValue').textContent=echo.value+'%';$('#reverbValue').textContent=reverb.value+'%';
+  if(!graph)return;
+  const e=Number(echo.value)/100,r=Number(reverb.value)/100;
+  smooth(graph.echoWet.gain,e*.68);smooth(graph.feedback.gain,e*.53);
+  smooth(graph.reverbWet.gain,r*.85);smooth(graph.master.gain,Number(vol.value)/100);
+}
+function getAudio(){
+  if(!ctx){const AudioEngine=window.AudioContext||window.webkitAudioContext;if(!AudioEngine)throw Error('Web Audio stöds inte i denna webbläsare');ctx=new AudioEngine()}
+  // Resume directly from the user gesture, before asynchronous loading.
+  const ready=ctx.state==='running'?Promise.resolve():ctx.resume();
+  if(!graph){graph=makeGraph(ctx);graph.master.gain.value=Number(vol.value)/100;updateMix()}
+  return ready;
+}
+function refresh(){status.textContent=error||([...active.values()].map(v=>v.t.name+(v.source?'':' (laddar…)')).join(' · ')||'Redo att spela')}
+function stop(k){
+  const v=active.get(k);if(!v)return;active.delete(k);v.abort.abort();
+  if(v.source){
+    const now=ctx.currentTime;
+    try{v.gain.gain.cancelScheduledValues(now);v.gain.gain.setTargetAtTime(0,now,.005);v.source.stop(now+.035)}catch(e){}
+  }
+  v.b.classList.remove('active');v.b.setAttribute('aria-pressed','false');refresh();
+}
+function stopAll(){
+  for(const k of [...active.keys()])stop(k);
+  if(graph){for(const node of Object.values(graph))node.disconnect();graph=null}
+  error='';refresh();
+}
+async function toggle(t,b){
+  const k=t.url;if(active.has(k)){stop(k);return}
+  error='';
+  const v={t,b,abort:new AbortController(),source:null,gain:null};
+  active.set(k,v);b.classList.add('active');b.setAttribute('aria-pressed','true');refresh();
+  try{
+    await getAudio();
+    if(active.get(k)!==v)return;
+    const r=await fetch(t.url,{signal:v.abort.signal});if(!r.ok)throw Error('HTTP '+r.status);
+    const bytes=await r.arrayBuffer();
+    if(active.get(k)!==v)return;
+    const decoded=await new Promise((resolve,reject)=>ctx.decodeAudioData(bytes,resolve,reject));
+    if(active.get(k)!==v)return;
+    const loop=ctx.createBuffer(decoded.numberOfChannels,decoded.length+Math.round(decoded.sampleRate),decoded.sampleRate);
+    for(let ch=0;ch<decoded.numberOfChannels;ch++)loop.getChannelData(ch).set(decoded.getChannelData(ch));
+    const source=ctx.createBufferSource(), gain=ctx.createGain();
+    source.buffer=loop;source.loop=true;source.loopStart=0;source.loopEnd=loop.duration;
+    gain.gain.value=1;source.connect(gain);gain.connect(graph.bus);
+    source.onended=()=>{source.disconnect();gain.disconnect()};
+    v.source=source;v.gain=gain;source.start();refresh();
+  }catch(e){if(active.get(k)!==v)return;error='Ljudfel: '+t.name+' – '+(e?.message||String(e));stop(k)}
+}
 const cache=new Map(), queue=[];let running=0;
 function pump(){while(running<4&&queue.length){running++;const {t,b}=queue.shift();photo(t,b).finally(()=>{running--;pump()})}}
 const observer=new IntersectionObserver(es=>{for(const e of es)if(e.isIntersecting){observer.unobserve(e.target);queue.push({t:e.target.track,b:e.target});pump()}},{rootMargin:'100px'});
 async function photo(t,b){try{let name=t.name.trim();const fixes={'häger':'Gråhäger','ort oansparv':'Ortolansparv','ortoansparv':'Ortolansparv','vattenfall':'Vattenfall'};name=fixes[name.toLowerCase()]||name;name=name.charAt(0).toUpperCase()+name.slice(1);let data=cache.get(name);if(!data){const u=new URL('https://sv.wikipedia.org/w/api.php');u.search=new URLSearchParams({action:'query',format:'json',origin:'*',redirects:'1',prop:'pageimages|info',inprop:'url',piprop:'thumbnail|name',pithumbsize:'360',titles:name});const r=await fetch(u);if(!r.ok)return;const j=await r.json();data=Object.values(j.query?.pages||{})[0];cache.set(name,data)}if(!data?.thumbnail?.source||!b.isConnected)return;const img=new Image();img.alt='';img.src=data.thumbnail.source;b.prepend(img);const source=document.createElement('a');source.textContent=t.name+' · ';source.href='https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(data.pageimage);source.target='_blank';source.rel='noopener';$('#sources').append(source);$('#credits').hidden=false}catch(e){}}
 $('#credits').onclick=e=>{e.preventDefault();$('#sources').hidden=!$('#sources').hidden};
 function render(){observer.disconnect();queue.length=0;pads.replaceChildren();visible=[];for(const t of tracks.filter(t=>t.name.toLocaleLowerCase('sv').includes(search.value.toLocaleLowerCase('sv')))){const b=document.createElement('button');b.className='pad';b.track=t;const f=document.createElement('span');f.className='fallback';f.textContent='♪';b.append(f);const n=document.createElement('span');n.className='name';n.textContent=t.name.charAt(0).toUpperCase()+t.name.slice(1);b.append(n);const i=visible.length;if(i<keys.length){const s=document.createElement('span');s.className='key';s.textContent=keys[i].toUpperCase();b.append(s)}visible.push({t,b});b.setAttribute('aria-pressed',String(active.has(t.url)));if(active.has(t.url)){b.classList.add('active');active.get(t.url).b=b}b.onclick=()=>toggle(t,b);pads.append(b);observer.observe(b)}$('#count').textContent=visible.length+' ljud'}
-search.oninput=render;vol.oninput=()=>{for(const v of active.values())v.a.volume=Number(vol.value)/100};$('#stop').onclick=stopAll;window.addEventListener('keydown',e=>{if(e.key==='Escape'){stopAll();return}if(e.target instanceof HTMLInputElement||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;const k=e.key.toLowerCase(),i=keys.indexOf(k);if(k.length===1&&i>=0&&visible[i]){e.preventDefault();toggle(visible[i].t,visible[i].b)}});
+search.oninput=render;vol.oninput=echo.oninput=reverb.oninput=updateMix;$('#stop').onclick=stopAll;window.addEventListener('keydown',e=>{if(e.key==='Escape'){stopAll();return}if(e.target instanceof HTMLInputElement||e.ctrlKey||e.altKey||e.metaKey||e.repeat)return;const k=e.key.toLowerCase(),i=keys.indexOf(k);if(k.length===1&&i>=0&&visible[i]){e.preventDefault();toggle(visible[i].t,visible[i].b)}});
 fetch('./birds.json').then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()}).then(data=>{tracks=data.sort((a,b)=>a.name.localeCompare(b.name,'sv'));render();refresh()}).catch(e=>{status.textContent='Kunde inte ladda birds.json: '+e.message});
 </script></body></html>
