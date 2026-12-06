@@ -1,0 +1,790 @@
+[
+  {
+    "name": "Ängspiplärka",
+    "url": "sounds/%C3%84ngspipl%C3%A4rka.mp3"
+  },
+  {
+    "name": "Ärtsångare",
+    "url": "sounds/%C3%84rts%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Backsvala",
+    "url": "sounds/Backsvala.mp3"
+  },
+  {
+    "name": "Bergfink",
+    "url": "sounds/Bergfink.mp3"
+  },
+  {
+    "name": "Berglärka",
+    "url": "sounds/Bergl%C3%A4rka.mp3"
+  },
+  {
+    "name": "Björktrast",
+    "url": "sounds/Bj%C3%B6rktrast.mp3"
+  },
+  {
+    "name": "Blåhake",
+    "url": "sounds/Bl%C3%A5hake.mp3"
+  },
+  {
+    "name": "Blåmes",
+    "url": "sounds/Bl%C3%A5mes.mp3"
+  },
+  {
+    "name": "Bofink",
+    "url": "sounds/Bofink.mp3"
+  },
+  {
+    "name": "Busksångare",
+    "url": "sounds/Busks%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Buskskvätta",
+    "url": "sounds/Buskskv%C3%A4tta.mp3"
+  },
+  {
+    "name": "Domherre",
+    "url": "sounds/Domherre.mp3"
+  },
+  {
+    "name": "Dubbeltrast",
+    "url": "sounds/Dubbeltrast.mp3"
+  },
+  {
+    "name": "Entita",
+    "url": "sounds/Entita.mp3"
+  },
+  {
+    "name": "Flodsångare",
+    "url": "sounds/Flods%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Gärdsmyg",
+    "url": "sounds/G%C3%A4rdsmyg.mp3"
+  },
+  {
+    "name": "Göktyta",
+    "url": "sounds/G%C3%B6ktyta.mp3"
+  },
+  {
+    "name": "Gransångare",
+    "url": "sounds/Grans%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Gräshoppesångare",
+    "url": "sounds/Gr%C3%A4shoppes%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Gråsiska",
+    "url": "sounds/Gr%C3%A5siska.mp3"
+  },
+  {
+    "name": "Gråsparv",
+    "url": "sounds/Gr%C3%A5sparv.mp3"
+  },
+  {
+    "name": "Gråspett",
+    "url": "sounds/Gr%C3%A5spett.mp3"
+  },
+  {
+    "name": "Grönfink",
+    "url": "sounds/Gr%C3%B6nfink.mp3"
+  },
+  {
+    "name": "Gröngöling",
+    "url": "sounds/Gr%C3%B6ng%C3%B6ling.mp3"
+  },
+  {
+    "name": "Grönsångare",
+    "url": "sounds/Gr%C3%B6ns%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Grönsiska",
+    "url": "sounds/Gr%C3%B6nsiska.mp3"
+  },
+  {
+    "name": "Gulärla",
+    "url": "sounds/Gul%C3%A4rla.mp3"
+  },
+  {
+    "name": "Gulhämpling",
+    "url": "sounds/Gulh%C3%A4mpling.mp3"
+  },
+  {
+    "name": "Gulsparv",
+    "url": "sounds/Gulsparv.mp3"
+  },
+  {
+    "name": "Halsbandsflugsnappare",
+    "url": "sounds/Halsbandsflugsnappare.mp3"
+  },
+  {
+    "name": "Hämpling",
+    "url": "sounds/H%C3%A4mpling.mp3"
+  },
+  {
+    "name": "Härmsångare",
+    "url": "sounds/H%C3%A4rms%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Höksångare",
+    "url": "sounds/H%C3%B6ks%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Hussvala",
+    "url": "sounds/Hussvala.mp3"
+  },
+  {
+    "name": "Järnsparv",
+    "url": "sounds/J%C3%A4rnsparv.mp3"
+  },
+  {
+    "name": "Kaja",
+    "url": "sounds/Kaja.mp3"
+  },
+  {
+    "name": "Kärrsångare",
+    "url": "sounds/K%C3%A4rrs%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Koltrast",
+    "url": "sounds/Koltrast.mp3"
+  },
+  {
+    "name": "Kornsparv",
+    "url": "sounds/Kornsparv.mp3"
+  },
+  {
+    "name": "Korp",
+    "url": "sounds/Korp.mp3"
+  },
+  {
+    "name": "Kråka",
+    "url": "sounds/Kr%C3%A5ka.mp3"
+  },
+  {
+    "name": "Kungsfågel",
+    "url": "sounds/Kungsf%C3%A5gel.mp3"
+  },
+  {
+    "name": "Ladusvala",
+    "url": "sounds/Ladusvala.mp3"
+  },
+  {
+    "name": "Lappmes",
+    "url": "sounds/Lappmes.mp3"
+  },
+  {
+    "name": "Lappsparv",
+    "url": "sounds/Lappsparv.mp3"
+  },
+  {
+    "name": "Lövsångare",
+    "url": "sounds/L%C3%B6vs%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Lundsångare",
+    "url": "sounds/Lunds%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Mindre flugsnappare",
+    "url": "sounds/Mindre%20flugsnappare.mp3"
+  },
+  {
+    "name": "Mindre hackspett",
+    "url": "sounds/Mindre%20hackspett.mp3"
+  },
+  {
+    "name": "Näktergal",
+    "url": "sounds/N%C3%A4ktergal.mp3"
+  },
+  {
+    "name": "Nordsångare",
+    "url": "sounds/Nords%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Nötkråka",
+    "url": "sounds/N%C3%B6tkr%C3%A5ka.mp3"
+  },
+  {
+    "name": "Nötskrika",
+    "url": "sounds/N%C3%B6tskrika.mp3"
+  },
+  {
+    "name": "Nötväcka",
+    "url": "sounds/N%C3%B6tv%C3%A4cka.mp3"
+  },
+  {
+    "name": "Ortoansparv",
+    "url": "sounds/Ortoansparv.mp3"
+  },
+  {
+    "name": "Pilfink",
+    "url": "sounds/Pilfink.mp3"
+  },
+  {
+    "name": "Råka",
+    "url": "sounds/R%C3%A5ka.mp3"
+  },
+  {
+    "name": "Ringtrast",
+    "url": "sounds/Ringtrast.mp3"
+  },
+  {
+    "name": "Rosenfink",
+    "url": "sounds/Rosenfink.mp3"
+  },
+  {
+    "name": "Rödhake",
+    "url": "sounds/R%C3%B6dhake.mp3"
+  },
+  {
+    "name": "Rödstjärt",
+    "url": "sounds/R%C3%B6dstj%C3%A4rt.mp3"
+  },
+  {
+    "name": "Rödstrupig piplärka",
+    "url": "sounds/R%C3%B6dstrupig%20pipl%C3%A4rka.mp3"
+  },
+  {
+    "name": "Rödvingetrast",
+    "url": "sounds/R%C3%B6dvingetrast.mp3"
+  },
+  {
+    "name": "Rörsångare",
+    "url": "sounds/R%C3%B6rs%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Sädesärla",
+    "url": "sounds/S%C3%A4des%C3%A4rla.mp3"
+  },
+  {
+    "name": "Sävsångare",
+    "url": "sounds/S%C3%A4vs%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Sävsparv",
+    "url": "sounds/S%C3%A4vsparv.mp3"
+  },
+  {
+    "name": "Sånglärka",
+    "url": "sounds/S%C3%A5ngl%C3%A4rka.mp3"
+  },
+  {
+    "name": "Sidensvans",
+    "url": "sounds/Sidensvans.mp3"
+  },
+  {
+    "name": "Skata",
+    "url": "sounds/Skata.mp3"
+  },
+  {
+    "name": "Skäggmes",
+    "url": "sounds/Sk%C3%A4ggmes.mp3"
+  },
+  {
+    "name": "Skärpiplärka",
+    "url": "sounds/Sk%C3%A4rpipl%C3%A4rka.mp3"
+  },
+  {
+    "name": "Snösparv",
+    "url": "sounds/Sn%C3%B6sparv.mp3"
+  },
+  {
+    "name": "Sommargylling",
+    "url": "sounds/Sommargylling.mp3"
+  },
+  {
+    "name": "Spillkråka",
+    "url": "sounds/Spillkr%C3%A5ka.mp3"
+  },
+  {
+    "name": "Stare",
+    "url": "sounds/Stare.mp3"
+  },
+  {
+    "name": "Steglits",
+    "url": "sounds/Steglits.mp3"
+  },
+  {
+    "name": "Stjärtmes",
+    "url": "sounds/Stj%C3%A4rtmes.mp3"
+  },
+  {
+    "name": "Större hackspett",
+    "url": "sounds/St%C3%B6rre%20hackspett.mp3"
+  },
+  {
+    "name": "Större korsnäbb",
+    "url": "sounds/St%C3%B6rre%20korsn%C3%A4bb.mp3"
+  },
+  {
+    "name": "Strömstare",
+    "url": "sounds/Str%C3%B6mstare.mp3"
+  },
+  {
+    "name": "Svart rödstjärt",
+    "url": "sounds/Svart%20r%C3%B6dstj%C3%A4rt.mp3"
+  },
+  {
+    "name": "Svarthätta",
+    "url": "sounds/Svarth%C3%A4tta.mp3"
+  },
+  {
+    "name": "Svartmes",
+    "url": "sounds/Svartmes.mp3"
+  },
+  {
+    "name": "Svartvit flugsnappare",
+    "url": "sounds/Svartvit%20flugsnappare.mp3"
+  },
+  {
+    "name": "Talgoxe",
+    "url": "sounds/Talgoxe.mp3"
+  },
+  {
+    "name": "Talltrita",
+    "url": "sounds/Talltrita.mp3"
+  },
+  {
+    "name": "Taltrast",
+    "url": "sounds/Taltrast.mp3"
+  },
+  {
+    "name": "Tofsmes",
+    "url": "sounds/Tofsmes.mp3"
+  },
+  {
+    "name": "Törnsångare",
+    "url": "sounds/T%C3%B6rns%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Törnskata",
+    "url": "sounds/T%C3%B6rnskata.mp3"
+  },
+  {
+    "name": "Trastsångare",
+    "url": "sounds/Trasts%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Trädgårdssångare",
+    "url": "sounds/Tr%C3%A4dg%C3%A5rdss%C3%A5ngare.mp3"
+  },
+  {
+    "name": "Trädkrypare",
+    "url": "sounds/Tr%C3%A4dkrypare.mp3"
+  },
+  {
+    "name": "Trädlärka",
+    "url": "sounds/Tr%C3%A4dl%C3%A4rka.mp3"
+  },
+  {
+    "name": "Trädpiplärka",
+    "url": "sounds/Tr%C3%A4dpipl%C3%A4rka.mp3"
+  },
+  {
+    "name": "Tretåig hackspett",
+    "url": "sounds/Tret%C3%A5ig%20hackspett.mp3"
+  },
+  {
+    "name": "Vassångare",
+    "url": "sounds/Vass%C3%A5ngare.mp3"
+  },
+  {
+    "name": "alfågel",
+    "url": "sounds/alf%C3%A5gel.mp3"
+  },
+  {
+    "name": "berguv",
+    "url": "sounds/berguv.mp3"
+  },
+  {
+    "name": "bläsand",
+    "url": "sounds/bl%C3%A4sand.mp3"
+  },
+  {
+    "name": "bläsgås",
+    "url": "sounds/bl%C3%A4sg%C3%A5s.mp3"
+  },
+  {
+    "name": "brun kärrhök",
+    "url": "sounds/brun%20k%C3%A4rrh%C3%B6k.mp3"
+  },
+  {
+    "name": "dalripa",
+    "url": "sounds/dalripa.mp3"
+  },
+  {
+    "name": "drillsnäppa",
+    "url": "sounds/drillsn%C3%A4ppa.mp3"
+  },
+  {
+    "name": "dubbelbeckasin",
+    "url": "sounds/dubbelbeckasin.mp3"
+  },
+  {
+    "name": "duvhök",
+    "url": "sounds/duvh%C3%B6k.mp3"
+  },
+  {
+    "name": "dvärgbeckasin",
+    "url": "sounds/dv%C3%A4rgbeckasin.mp3"
+  },
+  {
+    "name": "ejder",
+    "url": "sounds/ejder.mp3"
+  },
+  {
+    "name": "enkelbeckasin",
+    "url": "sounds/enkelbeckasin.mp3"
+  },
+  {
+    "name": "fasan",
+    "url": "sounds/fasan.mp3"
+  },
+  {
+    "name": "fiskgjuse",
+    "url": "sounds/fiskgjuse.mp3"
+  },
+  {
+    "name": "fiskmås",
+    "url": "sounds/fiskm%C3%A5s.mp3"
+  },
+  {
+    "name": "fisktärna",
+    "url": "sounds/fiskt%C3%A4rna.mp3"
+  },
+  {
+    "name": "fjällabb",
+    "url": "sounds/fj%C3%A4llabb.mp3"
+  },
+  {
+    "name": "gluttsnäppa",
+    "url": "sounds/gluttsn%C3%A4ppa.mp3"
+  },
+  {
+    "name": "gök",
+    "url": "sounds/g%C3%B6k.mp3"
+  },
+  {
+    "name": "gravand",
+    "url": "sounds/gravand.mp3"
+  },
+  {
+    "name": "grågås",
+    "url": "sounds/gr%C3%A5g%C3%A5s.mp3"
+  },
+  {
+    "name": "gråhakedopping",
+    "url": "sounds/gr%C3%A5hakedopping.mp3"
+  },
+  {
+    "name": "gråtrut",
+    "url": "sounds/gr%C3%A5trut.mp3"
+  },
+  {
+    "name": "grönbena",
+    "url": "sounds/gr%C3%B6nbena.mp3"
+  },
+  {
+    "name": "havsörn",
+    "url": "sounds/havs%C3%B6rn.mp3"
+  },
+  {
+    "name": "havstrut",
+    "url": "sounds/havstrut.mp3"
+  },
+  {
+    "name": "häger",
+    "url": "sounds/h%C3%A4ger.mp3"
+  },
+  {
+    "name": "härfågel",
+    "url": "sounds/h%C3%A4rf%C3%A5gel.mp3"
+  },
+  {
+    "name": "hornuggla",
+    "url": "sounds/hornuggla.mp3"
+  },
+  {
+    "name": "hökuggla",
+    "url": "sounds/h%C3%B6kuggla.mp3"
+  },
+  {
+    "name": "kanadagås",
+    "url": "sounds/kanadag%C3%A5s.mp3"
+  },
+  {
+    "name": "kattuggla",
+    "url": "sounds/kattuggla.mp3"
+  },
+  {
+    "name": "kärrsnäppa",
+    "url": "sounds/k%C3%A4rrsn%C3%A4ppa.mp3"
+  },
+  {
+    "name": "knipa",
+    "url": "sounds/knipa.mp3"
+  },
+  {
+    "name": "knölsvan",
+    "url": "sounds/kn%C3%B6lsvan.mp3"
+  },
+  {
+    "name": "kornknarr",
+    "url": "sounds/kornknarr.mp3"
+  },
+  {
+    "name": "kricka",
+    "url": "sounds/kricka.mp3"
+  },
+  {
+    "name": "labb",
+    "url": "sounds/labb.mp3"
+  },
+  {
+    "name": "ljungpipare",
+    "url": "sounds/ljungpipare.mp3"
+  },
+  {
+    "name": "mindre strandpipare",
+    "url": "sounds/mindre%20strandpipare.mp3"
+  },
+  {
+    "name": "morkulla",
+    "url": "sounds/morkulla.mp3"
+  },
+  {
+    "name": "nattskärra",
+    "url": "sounds/nattsk%C3%A4rra.mp3"
+  },
+  {
+    "name": "ormvråk",
+    "url": "sounds/ormvr%C3%A5k.mp3"
+  },
+  {
+    "name": "orre",
+    "url": "sounds/orre.mp3"
+  },
+  {
+    "name": "pärluggla",
+    "url": "sounds/p%C3%A4rluggla.mp3"
+  },
+  {
+    "name": "pilgrimsfalk",
+    "url": "sounds/pilgrimsfalk.mp3"
+  },
+  {
+    "name": "prutgås",
+    "url": "sounds/prutg%C3%A5s.mp3"
+  },
+  {
+    "name": "rapphöna",
+    "url": "sounds/rapph%C3%B6na.mp3"
+  },
+  {
+    "name": "ringduva",
+    "url": "sounds/ringduva.mp3"
+  },
+  {
+    "name": "roskarl",
+    "url": "sounds/roskarl.mp3"
+  },
+  {
+    "name": "rödbena",
+    "url": "sounds/r%C3%B6dbena.mp3"
+  },
+  {
+    "name": "rödspov",
+    "url": "sounds/r%C3%B6dspov.mp3"
+  },
+  {
+    "name": "rördrom",
+    "url": "sounds/r%C3%B6rdrom.mp3"
+  },
+  {
+    "name": "rörhöna",
+    "url": "sounds/r%C3%B6rh%C3%B6na.mp3"
+  },
+  {
+    "name": "salskrake",
+    "url": "sounds/salskrake.mp3"
+  },
+  {
+    "name": "sädgås",
+    "url": "sounds/s%C3%A4dg%C3%A5s.mp3"
+  },
+  {
+    "name": "sångsvan",
+    "url": "sounds/s%C3%A5ngsvan.mp3"
+  },
+  {
+    "name": "sillgrissla",
+    "url": "sounds/sillgrissla.mp3"
+  },
+  {
+    "name": "silvertärna",
+    "url": "sounds/silvert%C3%A4rna.mp3"
+  },
+  {
+    "name": "skäggdopping",
+    "url": "sounds/sk%C3%A4ggdopping.mp3"
+  },
+  {
+    "name": "skärfläcka",
+    "url": "sounds/sk%C3%A4rfl%C3%A4cka.mp3"
+  },
+  {
+    "name": "skedand",
+    "url": "sounds/skedand.mp3"
+  },
+  {
+    "name": "skogsduva",
+    "url": "sounds/skogsduva.mp3"
+  },
+  {
+    "name": "skogssnäppa",
+    "url": "sounds/skogssn%C3%A4ppa.mp3"
+  },
+  {
+    "name": "skrattmås",
+    "url": "sounds/skrattm%C3%A5s.mp3"
+  },
+  {
+    "name": "skräntärna",
+    "url": "sounds/skr%C3%A4nt%C3%A4rna.mp3"
+  },
+  {
+    "name": "slaguggla",
+    "url": "sounds/slaguggla.mp3"
+  },
+  {
+    "name": "smådopping",
+    "url": "sounds/sm%C3%A5dopping.mp3"
+  },
+  {
+    "name": "småfläckig sumphöna",
+    "url": "sounds/sm%C3%A5fl%C3%A4ckig%20sumph%C3%B6na.mp3"
+  },
+  {
+    "name": "smålom",
+    "url": "sounds/sm%C3%A5lom.mp3"
+  },
+  {
+    "name": "småskrake",
+    "url": "sounds/sm%C3%A5skrake.mp3"
+  },
+  {
+    "name": "småspov",
+    "url": "sounds/sm%C3%A5spov.mp3"
+  },
+  {
+    "name": "småtärna",
+    "url": "sounds/sm%C3%A5t%C3%A4rna.mp3"
+  },
+  {
+    "name": "sothöna",
+    "url": "sounds/soth%C3%B6na.mp3"
+  },
+  {
+    "name": "sparvuggla",
+    "url": "sounds/sparvuggla.mp3"
+  },
+  {
+    "name": "stenfalk",
+    "url": "sounds/stenfalk.mp3"
+  },
+  {
+    "name": "stenskvätta",
+    "url": "sounds/stenskv%C3%A4tta.mp3"
+  },
+  {
+    "name": "storlom",
+    "url": "sounds/storlom.mp3"
+  },
+  {
+    "name": "storskarv",
+    "url": "sounds/storskarv.mp3"
+  },
+  {
+    "name": "storskrake",
+    "url": "sounds/storskrake.mp3"
+  },
+  {
+    "name": "storspov",
+    "url": "sounds/storspov.mp3"
+  },
+  {
+    "name": "större strandpipare",
+    "url": "sounds/st%C3%B6rre%20strandpipare.mp3"
+  },
+  {
+    "name": "strandskata",
+    "url": "sounds/strandskata.mp3"
+  },
+  {
+    "name": "svarthakedopping",
+    "url": "sounds/svarthakedopping.mp3"
+  },
+  {
+    "name": "svarttärna",
+    "url": "sounds/svartt%C3%A4rna.mp3"
+  },
+  {
+    "name": "tjäder",
+    "url": "sounds/tj%C3%A4der.mp3"
+  },
+  {
+    "name": "tobisgrissla",
+    "url": "sounds/tobisgrissla.mp3"
+  },
+  {
+    "name": "tofsvipa",
+    "url": "sounds/tofsvipa.mp3"
+  },
+  {
+    "name": "tordmule",
+    "url": "sounds/tordmule.mp3"
+  },
+  {
+    "name": "tornfalk",
+    "url": "sounds/tornfalk.mp3"
+  },
+  {
+    "name": "tornseglare",
+    "url": "sounds/tornseglare.mp3"
+  },
+  {
+    "name": "trana",
+    "url": "sounds/trana.mp3"
+  },
+  {
+    "name": "tretåig mås",
+    "url": "sounds/tret%C3%A5ig%20m%C3%A5s.mp3"
+  },
+  {
+    "name": "turkduva",
+    "url": "sounds/turkduva.mp3"
+  },
+  {
+    "name": "vaktel",
+    "url": "sounds/vaktel.mp3"
+  },
+  {
+    "name": "vattenfall",
+    "url": "sounds/vattenfall.mp3"
+  },
+  {
+    "name": "vigg",
+    "url": "sounds/vigg.mp3"
+  },
+  {
+    "name": "vit stork",
+    "url": "sounds/vit%20stork.mp3"
+  },
+  {
+    "name": "vitkindad gås",
+    "url": "sounds/vitkindad%20g%C3%A5s.mp3"
+  }
+]
